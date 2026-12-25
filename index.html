@@ -1136,6 +1136,7 @@ button.gazbtn:hover,button.gazbtn:focus-visible{outline-color:#a6192e}
 #gmnote .gmhead{font:800 15px/34px var(--ja)}#gmnote #gmlist .gmn{font-size:21px;line-height:34px}
 #gmnote #gmlist .gmi{flex:none;width:30px;height:30px;border-radius:50%;margin-right:10px;box-shadow:0 0 0 1px rgba(28,26,23,.35)}
 @media(max-width:560px){#gmnote #gmlist .gmn{width:6.3em;margin-right:8px}#gmnote #gmlist .gmi{margin-right:8px}}
+@keyframes cogturn{from{transform:rotate(0)}to{transform:rotate(720deg)}}.head.cogspin::after{animation:cogturn 2s cubic-bezier(.3,.1,.2,1) both}@media(prefers-reduced-motion:reduce){.head.cogspin::after{animation:none}}
 </style>
 <div id="gate" hidden>
 <button type="button" id="unlock" aria-label="クリックで スタジオ を開ける">
@@ -2057,4 +2058,13 @@ const work=document.getElementById('work');new MutationObserver(()=>{if(work.hid
 })();
 </script>
 
+<script>{
+const inCog=(h,e)=>{const r=h.getBoundingClientRect(),cx=r.left+r.width/2;return Math.abs(e.clientX-cx)<=22&&e.clientY>=r.bottom-34&&e.clientY<=r.bottom+2};
+const heads=()=>[...document.querySelectorAll('.head')].filter(h=>getComputedStyle(h,'::after').display!=='none');
+document.addEventListener('click',e=>{const h=e.target.closest&&e.target.closest('.head');if(!h||e.target!==h)return;
+if(getComputedStyle(h,'::after').display==='none'||!inCog(h,e))return;
+if(h.classList.contains('cogspin'))return;h.classList.add('cogspin');setTimeout(()=>h.classList.remove('cogspin'),2050)});
+document.addEventListener('mousemove',e=>{const h=e.target.closest&&e.target.closest('.head');
+if(h&&e.target===h&&getComputedStyle(h,'::after').display!=='none'&&inCog(h,e)){h.style.cursor='pointer'}else if(h){h.style.cursor=''}},{passive:true});
+}</script>
 </body></html>
