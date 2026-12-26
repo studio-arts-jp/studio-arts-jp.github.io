@@ -738,7 +738,7 @@ html.locked{scrollbar-gutter:auto}
 .hero .sub,.hero .tate{isolation:isolate}
 .hero .sub::before,.hero .tate::before{content:"";position:absolute;z-index:-1;pointer-events:none}
 .hero .sub::before{left:50%;translate:-50% 0;top:-14px;bottom:-14px;width:min(440px,calc(100% + 40px));background:radial-gradient(closest-side,rgb(16 16 18/.5),rgb(16 16 18/.38) 55%,rgb(16 16 18/.16) 80%,transparent)}
-.hero .tate::before{inset:-44px -30px;background:radial-gradient(closest-side,rgb(16 16 18/.48),rgb(16 16 18/.36) 55%,rgb(16 16 18/.15) 80%,transparent)}
+.hero .tate::before{inset:-44px -30px;background:radial-gradient(closest-side,rgb(16 16 18/.48),rgb(16 16 18/.36) 55%,rgb(16 16 18/.15) 80%,transparent)} @media(min-width:1100px){.hero .tate{font-size:clamp(22px,1.7vw,26px)}.hero .tate::before{inset:-60px -42px}}
 @media(max-width:760px){.hero .tate{position:relative;top:0;right:auto;margin-top:24px}}
 /* phones: the vertical copy sits lower, and the first screen fades later so its last characters stay readable */
 @media(max-width:760px){.hero .tate{margin-top:64px}.stage{-webkit-mask-image:linear-gradient(#101012 90%,transparent);mask-image:linear-gradient(#101012 90%,transparent)}}
