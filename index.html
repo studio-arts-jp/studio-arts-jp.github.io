@@ -1661,7 +1661,7 @@ const settle=()=>{unfolding.forEach(a=>a.cancel());unfolding=[];flyer&&flyer.rem
 const unfold=card=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
 const thumb=card.querySelector('.poster'),pic=document.querySelector('#wposter img');if(!thumb||!pic)return;
 const a=thumb.getBoundingClientRect(),z=pic.getBoundingClientRect(),k=box.getBoundingClientRect();if(!a.width||!z.width||!z.height)return;
-const GROW=380,SPREAD=1000,go=(el,frames,o)=>{const x=el.animate(frames,{fill:'backwards',...o});unfolding.push(x);return x};
+const GROW=380,SPREAD=380,go=(el,frames,o)=>{const x=el.animate(frames,{fill:'backwards',...o});unfolding.push(x);return x};
 flyer=pic.cloneNode();flyer.removeAttribute('class');flyer.removeAttribute('data-main');flyer.alt='';flyer.className='flyer';
 flyer.style.cssText=`left:${z.left}px;top:${z.top}px;width:${z.width}px;height:${z.height}px`;work.append(flyer);
 go(work,[{backgroundColor:'rgb(16 16 18/0)'},{backgroundColor:'rgb(16 16 18/.76)'}],{duration:GROW});
@@ -1671,7 +1671,7 @@ const cut=`inset(${z.top-k.top}px ${k.right-z.right}px ${k.bottom-z.bottom}px ${
 go(box,[{opacity:0},{opacity:0}],{duration:GROW});
 const rest=go(box,[{opacity:0,clipPath:cut},{offset:.5,opacity:.55},{opacity:1,clipPath:'inset(-12px -12px -12px -12px)'}],{duration:SPREAD,delay:GROW,easing:'cubic-bezier(.4,0,.4,1)'});
 // the words come up faintly and sharpen as they spread
-const words=box.querySelector('.detail');words&&go(words,[{opacity:0,filter:'blur(7px)'},{opacity:1,filter:'blur(0px)'}],{duration:SPREAD,delay:GROW+150,easing:'ease-in-out'});
+const words=box.querySelector('.detail');words&&go(words,[{opacity:0,filter:'blur(7px)'},{opacity:1,filter:'blur(0px)'}],{duration:SPREAD,delay:GROW,easing:'ease-out'});
 // the landed picture stays solid on top while the frame fades in around it
 const mine=flyer,drop=()=>{if(flyer===mine){mine.remove();flyer=null}};rest.finished.then(drop,()=>{});
 for(const t of ['wheel','touchstart','scroll'])box.addEventListener(t,()=>{if(flyer===mine){settle()}},{passive:true,once:true})};
