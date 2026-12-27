@@ -209,6 +209,7 @@ ul.crew{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 48px;max-width:10
 .crew h3{margin:0}
 .crew .intro-text{opacity:0;visibility:hidden;border:1px solid #ede9e1;padding:14px 16px;align-self:stretch;display:grid;align-items:center}
 .crew .intro-text p{color:#ede9e1}
+.crew span.hang{display:inline-block;width:0;overflow:visible;white-space:nowrap}
 .crew li:hover .face,.crew li:focus .face{opacity:0;visibility:hidden}
 .crew li:hover .intro-text,.crew li:focus .intro-text{opacity:1;visibility:visible}
 .crew li:hover .photo,.crew li:focus .photo{scale:1.08;border-color:#d08a48;box-shadow:0 0 30px #d08a4899}
@@ -1023,7 +1024,8 @@ em.rl{font-style:normal;text-decoration:underline;text-decoration-color:#a6192e;
 @media(min-width:1200px) and (max-width:1699px){.deco{scale:1.3!important}.gears{scale:1.25!important}.scatter .deco:nth-child(1){left:-9%!important;right:auto!important;top:31%!important}.scatter .deco:nth-child(2){right:-9%!important;left:auto!important;top:30%!important}.scatter .deco:nth-child(3){right:-9%!important;left:auto!important;top:47%!important}.scatter .deco:nth-child(4){left:-9%!important;right:auto!important;top:64%!important}.scatter .deco:nth-child(5){right:-9%!important;left:auto!important;top:82%!important}.scatter .deco:nth-child(6){right:-9%!important;left:auto!important;top:76%!important}.scatter .deco:nth-child(7){right:-9%!important;left:auto!important;top:1%!important}.scatter .deco:nth-child(8){left:-9%!important;right:auto!important;top:4%!important}.scatter .deco:nth-child(9){right:-9%!important;left:auto!important;top:36%!important}.scatter .deco:nth-child(10){left:-9%!important;right:auto!important;top:44%!important}.scatter .deco:nth-child(11){right:-9%!important;left:auto!important;top:56%!important}.scatter .deco:nth-child(12){left:-9%!important;right:auto!important;top:52%!important}.scatter .deco:nth-child(13){right:-9%!important;left:auto!important;top:67%!important}.scatter .deco:nth-child(14){left:-9%!important;right:auto!important;top:88%!important}.scatter .deco:nth-child(15){left:-9%!important;right:auto!important;top:71%!important}}
 @media(min-width:1700px){.scatter .deco:nth-child(1){left:-2%!important;right:auto!important;top:31%!important}.scatter .deco:nth-child(2){right:-2%!important;left:auto!important;top:30%!important}.scatter .deco:nth-child(3){right:-2%!important;left:auto!important;top:47%!important}.scatter .deco:nth-child(4){left:-2%!important;right:auto!important;top:64%!important}.scatter .deco:nth-child(5){right:-2%!important;left:auto!important;top:82%!important}.scatter .deco:nth-child(6){right:-2%!important;left:auto!important;top:76%!important}.scatter .deco:nth-child(7){right:-2%!important;left:auto!important;top:1%!important}.scatter .deco:nth-child(8){left:-2%!important;right:auto!important;top:4%!important}.scatter .deco:nth-child(9){right:-2%!important;left:auto!important;top:36%!important}.scatter .deco:nth-child(10){left:-2%!important;right:auto!important;top:44%!important}.scatter .deco:nth-child(11){right:-2%!important;left:auto!important;top:56%!important}.scatter .deco:nth-child(12){left:-2%!important;right:auto!important;top:52%!important}.scatter .deco:nth-child(13){right:-2%!important;left:auto!important;top:67%!important}.scatter .deco:nth-child(14){left:-2%!important;right:auto!important;top:88%!important}.scatter .deco:nth-child(15){left:-2%!important;right:auto!important;top:71%!important}}
 
-#news ol.news:not(.gaz-list) li:nth-child(n+2){display:none}
+/* li.gazonly appears only in the all-NEWS sheet; the page keeps showing the first normal item */
+#news ol.news:not(.gaz-list) li.gazonly,#news ol.news:not(.gaz-list) li:not(.gazonly)~li{display:none}
 button.gazbtn{background:#ede9e1!important;color:#101012!important;border:3px solid #ede9e1!important;font-weight:700}
 button.gazbtn:hover,button.gazbtn:focus-visible{background:#a6192e!important;border-color:#a6192e!important;color:#ede9e1!important}
 .news .recruitbtns{display:block;margin:16px 0 0}
@@ -1549,6 +1551,7 @@ if(!location.hash)show();})();
 荒廃した世界で起こった悲劇の真相を解き明かせ。</p>
 <p class="spec"><span>マダミス</span><span>5人</span><span>約150分</span><span>ウズコイン©560</span></p></article></div></section>
 <section id="news"><div class="head"><h2 class="jp brown scen"><span lang="en">NEWS</span><small>お知らせ</small></h2></div><ol class="news">
+<li class="gazonly"><time datetime="2026-12-26">2026.12.26</time><div><p class="ntitle">Webサイトについて！！</p><p>この度、STUDIO ARTSの公式Webサイトが完成しました!!<br>私たちの作品や、ものづくりに携わる仲間たちを、少しでも身近に感じていただければ幸いです。</p><p>今後とも、よろしくお願いいたします。</p></div></li>
 <li><time datetime="2026-12-18">2026.12.18</time><div><p class="ntitle">◤ STUDIO ARTS メンバー募集 ◢</p><p>この度、STUDIO ARTSでは、新たな制作メンバーを募集いたします。<br>経験よりも、創作に対する情熱を大切にしています。</p><p>「創作を仕事にしたい」</p><p>そんな想いをお持ちの方は、ぜひ一度、募集要項をご覧ください。</p><div class="recruitbtns"><a class="recruitbtn recruitlink" href="https://docs.google.com/forms/d/e/1FAIpQLSccnCBgS9LzcED6O3lLRa-pphN4wRA7MutMzMiKn00ucJgqMA/viewform" target="_blank" rel="noopener">メンバー応募フォーム</a></div><div class="recruitpic"><img class="newsimg recruitimg" src="recruit.jpg" width="924" height="1308" alt="マーダーミステリー制作メンバー募集の募集要項。募集職種はA マーダーミステリー・クリエイター、B 個別作業メンバー。応募条件は、制作に熱を注ぎ創作を仕事にしたいと本気で考えている20歳以上の方、最低限のPCスキルとコミュニケーションを行える方。経験・未経験は不問。報酬や契約形態はDiscordの通話にて個別に相談。" loading="lazy"></div></div></li>
 <li><time datetime="2026-11-19">2026.11.19</time><div><a class="newslink" href="https://www.uzu-app.com/ja/scenario/24354" target="_blank" rel="noopener" aria-label="探偵は完全犯罪を夢見る―He was a wise man. をウズのページで開く"><img class="newsimg" src="work-a.jpg" width="1280" height="720" alt="探偵は完全犯罪を夢見る―He was a wise man. のイラスト"></a><p class="ntitle">探偵は完全犯罪を夢見る―He was a wise man.</p><p>リリースされました！</p></div></li>
 <li><time datetime="2026-08-29">2026.8.29</time><div><p class="ntitle">ご報告【ウズアワード2026上半期】</p>
@@ -1602,6 +1605,21 @@ sl.addEventListener('pointerup',e=>{if(Math.hypot(e.clientX-px,e.clientY-py)>6)r
 // the slider's own pointerup (which also ends the drag) is skipped, so end the drag here
 if(guard(e,e.clientX,e.clientY))sl.dispatchEvent(new PointerEvent('pointercancel',{pointerId:e.pointerId,pointerType:e.pointerType}))},true);
 })();
+</script>
+<script>
+// in CREATORS text, a closing mark (。、」) must never sit alone at the start of a line: hang it at the end of the previous line instead
+(()=>{const sel='#members .face p,#members .intro-text p',heads='。、．，」』）';
+const orphan=root=>{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT);let n,prev=null;
+const rect=(t,i)=>{const r=document.createRange();r.setStart(t,i);r.setEnd(t,i+1);return r.getClientRects()[0]};
+while(n=w.nextNode()){if(n.nodeType===1){if(n.tagName==='BR')prev=null;continue}
+const t=n.textContent;for(let i=0;i<t.length;i++){const rc=rect(n,i);if(!rc||!rc.width)continue;
+if(prev&&heads.includes(t[i])&&rc.top-prev.top>prev.height*.5&&!n.parentElement.closest('.hang'))return [n,i];prev=rc}}
+return null};
+const fix=root=>{root.querySelectorAll('span.hang').forEach(h=>h.replaceWith(document.createTextNode(h.textContent)));root.normalize();
+for(let k=0;k<6;k++){const o=orphan(root);if(!o)break;const [n,i]=o;const r=document.createRange();r.setStart(n,i);r.setEnd(n,i+1);const sp=document.createElement('span');sp.className='hang';r.surroundContents(sp)}};
+const run=()=>document.querySelectorAll(sel).forEach(fix);
+let tm;addEventListener('resize',()=>{clearTimeout(tm);tm=setTimeout(run,150)});
+addEventListener('load',run);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(run);run()})();
 </script>
 <div id="panel" role="dialog" aria-modal="true" aria-labelledby="ptitle" hidden><div class="pbox"><button type="button" id="pclose">閉じる</button><div class="scroll"><div class="inner"><h2 id="ptitle"></h2><div id="pbody"></div></div></div><p class="tapclose" aria-hidden="true">クリックで閉じる</p></div></div>
 <div id="work" lang="ja" role="dialog" aria-modal="true" aria-labelledby="wtitle" hidden><div class="box">
