@@ -1631,7 +1631,7 @@ for(let d=.02;d<=max;d+=.02){el.style.letterSpacing=(base-fs*d)+'px';if(!widow(e
 const fix=root=>{const inM=!!root.closest('#mdlg');
 if(inM){if(root.innerHTML!==root._m)root._o=root.innerHTML;else root.innerHTML=root._o;root.style.letterSpacing='';
  // plain multi-line text: give each line its own box so only the line that needs it is tightened
- if([...root.childNodes].every(c=>c.nodeType===3)&&/\S/.test(root.textContent)){const lines=root.textContent.split('\n');root.textContent='';lines.forEach(l=>{const sp=document.createElement('span');sp.className='ln';sp.textContent=l;root.appendChild(sp)})}}
+ if(root.matches('.bio')&&[...root.childNodes].every(c=>c.nodeType===3)&&/\S/.test(root.textContent)){const lines=root.textContent.split('\n');root.textContent='';lines.forEach(l=>{const sp=document.createElement('span');sp.className='ln';sp.textContent=l;root.appendChild(sp)})}}
 else{root.querySelectorAll('span.hang').forEach(h=>h.replaceWith(document.createTextNode(h.textContent)));root.normalize()}
 for(let k=0;k<6;k++){const o=orphan(root);if(!o)break;const [n,i]=o;const r=document.createRange();r.setStart(n,i);r.setEnd(n,i+1);const sp=document.createElement('span');sp.className='hang';r.surroundContents(sp)}
 if(inM){const lns=root.querySelectorAll('span.ln');if(lns.length)lns.forEach(l=>tighten(l,.16));else tighten(root,.12);root._m=root.innerHTML}};
