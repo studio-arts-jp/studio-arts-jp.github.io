@@ -210,6 +210,7 @@ ul.crew{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 48px;max-width:10
 .crew .intro-text{opacity:0;visibility:hidden;border:1px solid #ede9e1;padding:14px 16px;align-self:stretch;display:grid;align-items:center}
 .crew .intro-text p{color:#ede9e1}
 .crew span.hang{display:inline-block;width:0;overflow:visible;white-space:nowrap}
+#mdlg span.hang{display:inline-block;width:0;overflow:visible;white-space:nowrap}#mdlg span.ln{display:block;min-height:1lh}
 .crew li:hover .face,.crew li:focus .face{opacity:0;visibility:hidden}
 .crew li:hover .intro-text,.crew li:focus .intro-text{opacity:1;visibility:visible}
 .crew li:hover .photo,.crew li:focus .photo{scale:1.08;border-color:#d08a48;box-shadow:0 0 30px #d08a4899}
@@ -677,6 +678,8 @@ html{scrollbar-gutter:stable}
 #mdlg strong{font-size:clamp(24px,7.6vw,54px);line-height:1.4;word-break:keep-all;overflow-wrap:anywhere}
 #mdlg em{font-size:clamp(14px,2vw,20px)}
 @media(max-width:600px){#mdlg .mbox{padding:28px 18px}#mdlg .mhead{gap:22px}}
+/* wider speech bubble on phones */
+@media(max-width:600px){#mdlg .mbox{padding-inline:12px}#mdlg .mbox .mtext{padding-inline:0}#mdlg .mbox .mtext .bubble{padding-inline:14px}}
 #unlock .word .red{color:#a6192e;font-weight:700}
 #mdlg{grid-template-columns:100%;justify-items:center}
 #mdlg .mbox{width:min(900px,calc(100% - 28px))}
@@ -882,7 +885,7 @@ p.bio:not(:empty){font-size:clamp(16px,2vw,20px)!important;color:#ede9e1!importa
 #mdlg .mworks span{font:500 13px/1.6 var(--ja);letter-spacing:.2em;color:#aaa7a6}
 #mdlg .mworks p.works{min-height:1.8em;min-width:min(60%,260px);border-bottom:1px solid #5c5a5f;font-size:clamp(15px,1.8vw,18px);line-height:1.8;padding-bottom:2px}
 #mdlg p.say{font-size:clamp(15px,1.7vw,17px)!important;color:#c9c5be!important;font-weight:400!important;margin:0!important;line-height:2!important}
-#mdlg .bubble{position:relative;justify-self:center;width:min(100%,640px);box-sizing:border-box;min-height:7.5em;margin-top:10px;padding:clamp(16px,3vw,26px) clamp(16px,3.4vw,30px);border:2px solid #ede9e1;border-radius:22px;background:#1a1a1d;display:grid;align-items:center}
+#mdlg .bubble{position:relative;justify-self:center;width:min(100%,740px);box-sizing:border-box;min-height:7.5em;margin-top:10px;padding:clamp(16px,3vw,26px) clamp(16px,3.4vw,30px);border:2px solid #ede9e1;border-radius:22px;background:#1a1a1d;display:grid;align-items:center}
 #mdlg .bubble::before{content:"";position:absolute;left:clamp(26px,9%,56px);top:-12px;width:20px;height:20px;background:#1a1a1d;border-top:2px solid #ede9e1;border-left:2px solid #ede9e1;rotate:45deg;border-top-left-radius:4px}
 #mdlg .bubble p.bio{margin:0!important;min-height:0;font-size:clamp(16px,2vw,20px)!important;line-height:2.1!important;color:#ede9e1!important;text-align:center}
 /* every Japanese text in Mincho */
@@ -1607,19 +1610,35 @@ if(guard(e,e.clientX,e.clientY))sl.dispatchEvent(new PointerEvent('pointercancel
 })();
 </script>
 <script>
-// in CREATORS text, a closing mark (。、」) must never sit alone at the start of a line: hang it at the end of the previous line instead
-(()=>{const sel='#members .face p,#members .intro-text p',heads='。、．，」』）';
-const orphan=root=>{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT);let n,prev=null;
+// in CREATORS text (cards and the member popup), a closing mark (。、」) must never sit alone at the start of a line: hang it at the end of the previous line instead.
+// A last line of one or two characters (e.g. 一文字+。) is pulled back up by tightening the letter spacing a little.
+(()=>{const sel='#members .face p,#members .intro-text p,#mdlg .say,#mdlg .bio,#mdlg .works',heads='。、．，」』）';
 const rect=(t,i)=>{const r=document.createRange();r.setStart(t,i);r.setEnd(t,i+1);return r.getClientRects()[0]};
+const orphan=root=>{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT);let n,prev=null;
 while(n=w.nextNode()){if(n.nodeType===1){if(n.tagName==='BR')prev=null;continue}
-const t=n.textContent;for(let i=0;i<t.length;i++){const rc=rect(n,i);if(!rc||!rc.width)continue;
+const t=n.textContent;for(let i=0;i<t.length;i++){if(t[i]==='\n'){prev=null;continue}const rc=rect(n,i);if(!rc||!rc.width)continue;
 if(prev&&heads.includes(t[i])&&rc.top-prev.top>prev.height*.5&&!n.parentElement.closest('.hang'))return [n,i];prev=rc}}
 return null};
-const fix=root=>{root.querySelectorAll('span.hang').forEach(h=>h.replaceWith(document.createTextNode(h.textContent)));root.normalize();
-for(let k=0;k<6;k++){const o=orphan(root);if(!o)break;const [n,i]=o;const r=document.createRange();r.setStart(n,i);r.setEnd(n,i+1);const sp=document.createElement('span');sp.className='hang';r.surroundContents(sp)}};
-const run=()=>document.querySelectorAll(sel).forEach(fix);
+// true when some logical line ends on a visual line of one or two characters
+const widow=root=>{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT);let n,rows=[],cur=[];
+const flush=()=>{if(cur.length)rows.push(cur);cur=[]};
+while(n=w.nextNode()){if(n.nodeType===1){if(n.tagName==='BR')flush();continue}
+const t=n.textContent;for(let i=0;i<t.length;i++){if(t[i]==='\n'){flush();continue}if(/\s/.test(t[i]))continue;const rc=rect(n,i);if(!rc||!rc.width)continue;cur.push(Math.round(rc.top))}}
+flush();
+return rows.some(r=>{const ys=[...new Set(r)];if(ys.length<2)return false;const last=ys[ys.length-1];return r.filter(y=>y===last).length<=2})};
+const tighten=(el,max)=>{if(!widow(el))return;const cs=getComputedStyle(el),base=parseFloat(cs.letterSpacing)||0,fs=parseFloat(cs.fontSize);
+for(let d=.02;d<=max;d+=.02){el.style.letterSpacing=(base-fs*d)+'px';if(!widow(el))return}el.style.letterSpacing=''};
+const fix=root=>{const inM=!!root.closest('#mdlg');
+if(inM){if(root.innerHTML!==root._m)root._o=root.innerHTML;else root.innerHTML=root._o;root.style.letterSpacing='';
+ // plain multi-line text: give each line its own box so only the line that needs it is tightened
+ if([...root.childNodes].every(c=>c.nodeType===3)&&/\S/.test(root.textContent)){const lines=root.textContent.split('\n');root.textContent='';lines.forEach(l=>{const sp=document.createElement('span');sp.className='ln';sp.textContent=l;root.appendChild(sp)})}}
+else{root.querySelectorAll('span.hang').forEach(h=>h.replaceWith(document.createTextNode(h.textContent)));root.normalize()}
+for(let k=0;k<6;k++){const o=orphan(root);if(!o)break;const [n,i]=o;const r=document.createRange();r.setStart(n,i);r.setEnd(n,i+1);const sp=document.createElement('span');sp.className='hang';r.surroundContents(sp)}
+if(inM){const lns=root.querySelectorAll('span.ln');if(lns.length)lns.forEach(l=>tighten(l,.16));else tighten(root,.12);root._m=root.innerHTML}};
+const run=()=>document.querySelectorAll(sel).forEach(el=>{if(el.getClientRects().length)fix(el)});
 let tm;addEventListener('resize',()=>{clearTimeout(tm);tm=setTimeout(run,150)});
-addEventListener('load',run);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(run);run()})();
+addEventListener('load',run);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(run);run();
+for(const ev of ['click','keydown'])document.addEventListener(ev,()=>{setTimeout(run,40);setTimeout(run,700)})})();
 </script>
 <div id="panel" role="dialog" aria-modal="true" aria-labelledby="ptitle" hidden><div class="pbox"><button type="button" id="pclose">閉じる</button><div class="scroll"><div class="inner"><h2 id="ptitle"></h2><div id="pbody"></div></div></div><p class="tapclose" aria-hidden="true">クリックで閉じる</p></div></div>
 <div id="work" lang="ja" role="dialog" aria-modal="true" aria-labelledby="wtitle" hidden><div class="box">
