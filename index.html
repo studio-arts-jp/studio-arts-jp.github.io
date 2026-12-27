@@ -210,7 +210,7 @@ ul.crew{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 48px;max-width:10
 .crew .intro-text{opacity:0;visibility:hidden;border:1px solid #ede9e1;padding:14px 16px;align-self:stretch;display:grid;align-items:center}
 .crew .intro-text p{color:#ede9e1}
 .crew span.hang{display:inline-block;width:0;overflow:visible;white-space:nowrap}
-#mdlg span.hang{display:inline-block;width:0;overflow:visible;white-space:nowrap}#mdlg span.ln{display:block;min-height:1lh}
+#mdlg span.hang{display:inline-block;width:0;overflow:visible;white-space:nowrap}#mdlg span.ln{display:block;min-height:1lh}#mdlg .works .wt{white-space:nowrap}#mdlg data.hang{display:inline-block;width:0;overflow:visible;white-space:nowrap}
 .crew li:hover .face,.crew li:focus .face{opacity:0;visibility:hidden}
 .crew li:hover .intro-text,.crew li:focus .intro-text{opacity:1;visibility:visible}
 .crew li:hover .photo,.crew li:focus .photo{scale:1.08;border-color:#d08a48;box-shadow:0 0 30px #d08a4899}
@@ -1628,12 +1628,20 @@ flush();
 return rows.some(r=>{const ys=[...new Set(r)];if(ys.length<2)return false;const last=ys[ys.length-1];return r.filter(y=>y===last).length<=2})};
 const tighten=(el,max)=>{if(!widow(el))return;const cs=getComputedStyle(el),base=parseFloat(cs.letterSpacing)||0,fs=parseFloat(cs.fontSize);
 for(let d=.02;d<=max;d+=.02){el.style.letterSpacing=(base-fs*d)+'px';if(!widow(el))return}el.style.letterSpacing=''};
+// representative works: each title stays on one line (a little tighter if needed) and its closing 。 hangs at the end
+const titles=root=>{const ts=[];const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())if(!n.parentElement.closest('a,.wt'))ts.push(n);
+ts.forEach(n=>{const m=n.textContent.match(/^([\s\u3000]*)([\s\S]*?)([\s\u3000]*\/?)[\s\u3000]*$/);if(!m||!m[2])return;const f=document.createDocumentFragment();
+if(m[1])f.append(m[1]);const sp=document.createElement('data');sp.className='wt';sp.textContent=m[2]+m[3];f.append(sp);n.replaceWith(f)})};
+const fit=el=>{const box=el.closest('.works'),avail=box.clientWidth;el.style.letterSpacing='';el.style.fontSize='';let w=el.getBoundingClientRect().width;if(w<=avail)return;
+el.style.letterSpacing='0px';w=el.getBoundingClientRect().width;if(w<=avail)return;
+const fs=parseFloat(getComputedStyle(el).fontSize);el.style.fontSize=Math.max(11,fs*avail/w-.3)+'px'};
 const fix=root=>{const inM=!!root.closest('#mdlg');
 if(inM){if(root.innerHTML!==root._m)root._o=root.innerHTML;else root.innerHTML=root._o;root.style.letterSpacing='';
  // plain multi-line text: give each line its own box so only the line that needs it is tightened
- if(root.matches('.bio')&&[...root.childNodes].every(c=>c.nodeType===3)&&/\S/.test(root.textContent)){const lines=root.textContent.split('\n');root.textContent='';lines.forEach(l=>{const sp=document.createElement('span');sp.className='ln';sp.textContent=l;root.appendChild(sp)})}}
+ if(root.matches('.bio')&&[...root.childNodes].every(c=>c.nodeType===3)&&/\S/.test(root.textContent)){const lines=root.textContent.split('\n');root.textContent='';lines.forEach(l=>{const sp=document.createElement('span');sp.className='ln';sp.textContent=l;root.appendChild(sp)})}if(root.matches('.works'))titles(root)}
 else{root.querySelectorAll('span.hang').forEach(h=>h.replaceWith(document.createTextNode(h.textContent)));root.normalize()}
 for(let k=0;k<6;k++){const o=orphan(root);if(!o)break;const [n,i]=o;const r=document.createRange();r.setStart(n,i);r.setEnd(n,i+1);const sp=document.createElement('span');sp.className='hang';r.surroundContents(sp)}
+if(inM&&root.matches('.works'))root.querySelectorAll('.wt').forEach(fit);
 if(inM){const lns=root.querySelectorAll('span.ln');if(lns.length)lns.forEach(l=>tighten(l,.16));else tighten(root,.12);root._m=root.innerHTML}};
 const run=()=>document.querySelectorAll(sel).forEach(el=>{if(el.getClientRects().length)fix(el)});
 let tm;addEventListener('resize',()=>{clearTimeout(tm);tm=setTimeout(run,150)});
